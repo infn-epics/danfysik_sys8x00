@@ -9,15 +9,23 @@
 # User sets current in A (positive or negative)
 # PV format: $(DEVICE):CURRENT_SP
 # Monitored by SNL program for automatic sequencing
+#
+# Settable range (DRVL..DRVH, also the display range LOPR..HOPR):
+#   SP_MIN (A) lowest settable current  (default -IMAX)
+#   SP_MAX (A) highest settable current (default +IMAX)
+# IMAX stays the full-scale rating used by danfysik.template; SP_MIN/SP_MAX
+# only restrict what CURRENT_SP accepts, e.g. a unipolar negative supply
+# loads SP_MIN=-IMAX,SP_MAX=0 and a unipolar positive one SP_MIN=0,SP_MAX=IMAX.
+# An out-of-range write is clamped to the limit by the ao record.
 record(ao, "$(DEVICE):CURRENT_SP")
 {
     field(DESC, "UNIMAG Current Setpoint (signed)")
     field(EGU,  "A")
     field(PREC, "$(PREC=3)")
-    field(DRVH, "$(IMAX)")
-    field(DRVL, "-$(IMAX)")
-    field(HOPR, "$(IMAX)")
-    field(LOPR, "-$(IMAX)")
+    field(DRVH, "$(SP_MAX=$(IMAX))")
+    field(DRVL, "$(SP_MIN=-$(IMAX))")
+    field(HOPR, "$(SP_MAX=$(IMAX))")
+    field(LOPR, "$(SP_MIN=-$(IMAX))")
     field(VAL,  "0")
 }
 
