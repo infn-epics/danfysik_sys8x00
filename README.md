@@ -16,6 +16,7 @@ This IOC provides complete control and monitoring for the Danfysik System SYS8X0
 
 ### UNIMAG Interface
 - **Bipolar Current Control**: Simplified interface accepting signed current values (-IMAX to +IMAX)
+- **Settable range**: `CURRENT_SP` accepts `SP_MIN`..`SP_MAX` (macros of `danfysik_unimag.template`, default `-IMAX`..`+IMAX`). Restrict them for a unipolar supply, e.g. `SP_MIN=-IMAX,SP_MAX=0` for a negative one; out-of-range writes are clamped
 - **Automatic Polarity Switching**: SNL state machine handles polarity changes automatically when crossing zero
 - **State Machine Control**: Robust sequencing with error recovery and timeout handling
 - **Debug Support**: Configurable debug levels and comprehensive diagnostics
